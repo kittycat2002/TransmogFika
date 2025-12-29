@@ -17,7 +17,6 @@ public static class NetworkHandler
 
 	public static void PeerConnectedEventHandler(PeerConnectedEvent e)
 	{
-		Plugin.ManualLogger.LogInfo("Peer connected");
 		TransmogPacket packet = OwnPacket;
 		if (FikaBackendUtils.IsServer)
 		{
@@ -37,7 +36,6 @@ public static class NetworkHandler
 
 	public static void FikaNetworkManagerCreatedEventHandler(FikaNetworkManagerCreatedEvent e)
 	{
-		Plugin.ManualLogger.LogInfo("Network Manager Created");
 		transmogs.Clear();
 		NetworkManager = e.Manager;
 		e.Manager.RegisterPacket<TransmogPacket, NetPeer>(TransmogPacket.OnReceived);
@@ -49,7 +47,6 @@ public static class NetworkHandler
 
 	public static void FikaNetworkManagerDestroyedEventHandler(FikaNetworkManagerDestroyedEvent e)
 	{
-		Plugin.ManualLogger.LogInfo("Network Manager Destroyed");
 		NetworkManager = null;
 		OwnPacket = default;
 		foreach (string key in transmogs.Keys)
